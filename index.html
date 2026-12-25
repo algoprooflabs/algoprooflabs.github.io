@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlgoProof Labs – Algo trading development &amp; option backtesting (India)</title>
+<meta name="description" content="AlgoProof Labs builds and tests trading systems for Indian markets: option backtests on real NIFTY and SENSEX prices with costs, Pine Script to Python conversion, and broker API automation for Upstox and Zerodha.">
+<meta property="og:title" content="AlgoProof Labs – Trading strategies, tested on real prices">
+<meta property="og:description" content="Option backtesting on real NIFTY/SENSEX prices, Pine Script to Python, broker API automation. Software only, no trading advice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://algoprooflabs.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1B2D;--navy2:#16263D;--teal:#2DD4BF;--teal-dark:#0B7A6E;--ink:#0F1B2D;--muted:#4A5A6E;--line:#E3E8EE;--bg:#F6F8FA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:'Space Grotesk',system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:17px}
+a{color:var(--teal-dark)}a:hover{color:var(--navy)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:21px;white-space:nowrap}
+.brand b{font-weight:700}.brand span{color:var(--muted)}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--muted);font-weight:500}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-block;white-space:nowrap;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}
+.btn-teal{background:var(--teal);color:var(--navy)}.btn-teal:hover{background:#5EE3D1;color:var(--navy)}
+.btn-line{border:1.5px solid rgba(255,255,255,.45);color:#fff}.btn-line:hover{border-color:#fff;color:#fff}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;padding:96px 24px 104px}
+.hero svg.bg{position:absolute;left:0;bottom:0;width:100%;height:100%;opacity:.13}
+.eyebrow{display:inline-block;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-1.5px;margin:0 0 22px;max-width:780px}
+.hero p.lead{font-size:20px;color:#C8D3E0;max-width:640px;margin:0 0 34px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+section{padding:84px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.8px;line-height:1.15;margin:0 0 12px}
+.sub{color:var(--muted);font-size:18px;max-width:680px;margin:0 0 44px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.card h3{font-size:20px;margin:14px 0 8px}
+.card p{margin:0 0 16px;color:var(--muted);font-size:16px}
+.card .price{font-weight:700;color:var(--ink);font-size:16px;border-top:1px solid var(--line);padding-top:14px;margin:0}
+.card .price small{font-weight:400;color:var(--muted)}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.steps{counter-reset:s;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.step{border-left:3px solid var(--teal);padding:4px 0 4px 20px}
+.step h3{margin:0 0 6px;font-size:20px}
+.step h3::before{counter-increment:s;content:counter(s) ". ";color:var(--teal-dark)}
+.step p{margin:0;color:var(--muted)}
+.split{display:grid;gap:44px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:8px;border-left:3px solid var(--teal-dark);border-bottom:3px solid var(--teal-dark);transform:rotate(-45deg)}
+.founder{background:var(--navy);color:#fff;border-radius:18px;padding:34px}
+.founder h3{margin:0 0 4px;font-size:22px}
+.founder .role{color:var(--teal);margin:0 0 18px;font-weight:500}
+.founder p{color:#C8D3E0;margin:0 0 14px}
+.contact{background:var(--navy);color:#fff;text-align:center}
+.contact h2{color:#fff}
+.contact p{color:#C8D3E0;font-size:18px;max-width:620px;margin:0 auto 30px}
+.contact .ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+footer{background:#0A1320;color:#8C9BAE;font-size:14px;padding:34px 0}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-bottom:16px}
+footer a{color:#C8D3E0}
+footer p{margin:0;max-width:860px}
+@media (max-width:760px){.nav ul{display:none}.nav .btn{padding:9px 14px;font-size:14px}.brand{font-size:18px}.hero .wrap{padding:64px 24px 72px}section{padding:60px 0}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap nav">
+<a class="brand" href="#top" aria-label="AlgoProof Labs home">
+<svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#0F1B2D"/><g stroke="#fff" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"><line x1="30" y1="44" x2="30" y2="78"/><line x1="60" y1="58" x2="60" y2="96"/><line x1="90" y1="24" x2="90" y2="60"/></g><g fill="#fff" fill-opacity=".28"><rect x="25" y="52" width="10" height="16" rx="2"/><rect x="55" y="68" width="10" height="18" rx="2"/><rect x="85" y="32" width="10" height="18" rx="2"/></g><polyline points="24,60 50,84 94,34" fill="none" stroke="#2DD4BF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="94" cy="34" r="7" fill="#2DD4BF"/></svg>
+<b>AlgoProof</b><span>Labs</span>
+</a>
+<nav aria-label="Main"><ul>
+<li><a href="#services">Services</a></li>
+<li><a href="#how">How we work</a></li>
+<li><a href="#about">About</a></li>
+</ul></nav>
+<a class="btn btn-teal" href="#contact">Get in touch</a>
+</div>
+</header>
+
+<main id="top">
+<div class="hero">
+<svg class="bg" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+<g fill="#2DD4BF" stroke="#2DD4BF" stroke-width="3">
+<line x1="60" y1="300" x2="60" y2="380"/><rect x="50" y="320" width="20" height="40"/>
+<line x1="120" y1="330" x2="120" y2="420"/><rect x="110" y="350" width="20" height="50" fill="#94A3B8" stroke="#94A3B8"/>
+<line x1="180" y1="360" x2="180" y2="440"/><rect x="170" y="380" width="20" height="40" fill="#94A3B8" stroke="#94A3B8"/>
+<line x1="240" y1="330" x2="240" y2="420"/><rect x="230" y="350" width="20" height="45"/>
+<line x1="300" y1="300" x2="300" y2="380"/><rect x="290" y="320" width="20" height="40"/>
+<line x1="360" y1="310" x2="360" y2="400"/><rect x="350" y="330" width="20" height="45" fill="#94A3B8" stroke="#94A3B8"/>
+<line x1="420" y1="270" x2="420" y2="360"/><rect x="410" y="290" width="20" height="50"/>
+<line x1="480" y1="240" x2="480" y2="330"/><rect x="470" y="260" width="20" height="45"/>
+<line x1="540" y1="250" x2="540" y2="340"/><rect x="530" y="270" width="20" height="40" fill="#94A3B8" stroke="#94A3B8"/>
+<line x1="600" y1="210" x2="600" y2="300"/><rect x="590" y="230" width="20" height="50"/>
+<line x1="660" y1="180" x2="660" y2="270"/><rect x="650" y="200" width="20" height="45"/>
+<line x1="720" y1="190" x2="720" y2="280"/><rect x="710" y="210" width="20" height="40" fill="#94A3B8" stroke="#94A3B8"/>
+<line x1="780" y1="150" x2="780" y2="240"/><rect x="770" y="170" width="20" height="50"/>
+<line x1="840" y1="120" x2="840" y2="210"/><rect x="830" y="140" width="20" height="45"/>
+<line x1="900" y1="130" x2="900" y2="220"/><rect x="890" y="150" width="20" height="40" fill="#94A3B8" stroke="#94A3B8"/>
+<line x1="960" y1="90" x2="960" y2="180"/><rect x="950" y="110" width="20" height="50"/>
+<line x1="1020" y1="70" x2="1020" y2="160"/><rect x="1010" y="90" width="20" height="45"/>
+<line x1="1080" y1="80" x2="1080" y2="170"/><rect x="1070" y="100" width="20" height="40" fill="#94A3B8" stroke="#94A3B8"/>
+<line x1="1140" y1="40" x2="1140" y2="130"/><rect x="1130" y="60" width="20" height="50"/>
+</g>
+</svg>
+<div class="wrap">
+<span class="eyebrow">Algo trading development · Indian markets</span>
+<h1>Trading strategies, tested on real prices.</h1>
+<p class="lead">Most strategies look good on a chart. Very few survive a proper test. We backtest on real NIFTY and SENSEX option prices with slippage and costs, convert TradingView strategies to Python, and automate them on your own broker account.</p>
+<div class="ctas">
+<a class="btn btn-teal" href="#contact">Discuss your strategy</a>
+<a class="btn btn-line" href="#services">See services</a>
+</div>
+</div>
+</div>
+
+<section id="services">
+<div class="wrap">
+<h2>What we build</h2>
+<p class="sub">Fixed-scope packages with a clear deliverable and a fixed price, quoted after a short call. You keep full ownership of your strategy, code and account.</p>
+<div class="grid">
+
+<article class="card">
+<div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></svg></div>
+<h3>Pine Script to Python</h3>
+<p>Your TradingView strategy rebuilt in clean Python, with a bar-by-bar report proving the signals match your chart.</p>
+<p class="price">Typical delivery <small>· 3–5 days</small></p>
+</article>
+
+<article class="card">
+<div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="20" x2="20" y2="20"/><rect x="6" y="10" width="3" height="7"/><rect x="11" y="6" width="3" height="11"/><rect x="16" y="12" width="3" height="5"/></svg></div>
+<h3>Option backtest on real data</h3>
+<p>Your rules tested on real NIFTY / SENSEX option prices, with realistic fills, slippage and charges. Monthly, yearly and trade-level report.</p>
+<p class="price">Typical delivery <small>· 5–7 days</small></p>
+</article>
+
+<article class="card">
+<div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+<h3>Broker API automation</h3>
+<p>Your strategy running on your own Upstox, Zerodha or other broker account. Paper mode first, then live, with loss limits and alerts.</p>
+<p class="price">Typical delivery <small>· 2–3 weeks</small></p>
+</article>
+
+<article class="card">
+<div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><line x1="7" y1="7.5" x2="7.01" y2="7.5"/><line x1="7" y1="16.5" x2="7.01" y2="16.5"/></svg></div>
+<h3>Server setup &amp; monitoring</h3>
+<p>Cloud server that starts your engine every morning, Telegram alerts, daily logs and a simple status page.</p>
+<p class="price">Typical delivery <small>· 2–4 days, optional monthly support</small></p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="how" class="alt">
+<div class="wrap">
+<h2>How we work</h2>
+<p class="sub">Every project follows the same order, so nothing reaches real money before it has been tested.</p>
+<div class="steps">
+<div class="step"><h3>Test</h3><p>We fix your rules in writing, then backtest them on real option prices with costs. You see the honest result, good or bad.</p></div>
+<div class="step"><h3>Build</h3><p>We turn the rules into clean, documented Python, checked signal by signal against your TradingView chart.</p></div>
+<div class="step"><h3>Automate</h3><p>Paper trading first, then live on your own account, with square-off, loss limits and phone alerts built in.</p></div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap split">
+<div>
+<h2>Built by someone who runs one</h2>
+<p class="sub" style="margin-bottom:24px">We don't just write code for trading systems. We run our own fully automated options system every market day, and build yours with the same care.</p>
+<ul class="checks">
+<li>Software and education only: no trading advice, signals or return promises</li>
+<li>You trade on your own account with your own API keys</li>
+<li>We never hold your passwords, funds or broker credentials</li>
+<li>You own the code we deliver, with documentation</li>
+<li>Honest backtests: real prices, slippage and charges always included</li>
+</ul>
+</div>
+<div class="founder">
+<h3>Manjunath Hegde</h3>
+<p class="role">Founder, AlgoProof Labs</p>
+<p>16 years in engineering and project delivery, including about 10 years managing industrial automation projects (DCS/PLC systems for cement, steel and power plants) at ABB India.</p>
+<p>Since 2022, full-time trader and algo developer: built and runs a fully automated index options system with a Python engine, broker API integration, risk controls and cloud monitoring.</p>
+<p style="margin:0">B.E. Instrumentation &amp; Electronics, PGDBA. Based in Bengaluru, working remotely with clients.</p>
+</div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<div class="wrap">
+<h2>Have a strategy to test or automate?</h2>
+<p>Tell us what you trade, where your rules live (TradingView, Excel or just notes) and what you want done. We reply within one working day.</p>
+<div class="ctas">
+<a class="btn btn-teal" href="mailto:hegde.trader23@gmail.com?subject=AlgoProof%20Labs%20enquiry">Email us</a>
+<a class="btn btn-line" href="https://www.linkedin.com/company/algoproof-labs" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn btn-line" href="https://github.com/algoprooflabs" target="_blank" rel="noopener">GitHub</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="row">
+<span>© 2026 AlgoProof Labs · Bengaluru, India</span>
+<span><a href="mailto:hegde.trader23@gmail.com">hegde.trader23@gmail.com</a></span>
+</div>
+<p>AlgoProof Labs provides software development and education only. We are not a SEBI-registered investment adviser or research analyst and do not provide investment advice, trading signals, tips or return guarantees. Backtest results are simulated, and past results, real or simulated, do not predict future results. Trading in derivatives carries a high risk of loss.</p>
+</div>
+</footer>
+
+</body>
+</html>
